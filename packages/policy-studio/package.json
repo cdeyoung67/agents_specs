@@ -1,0 +1,16 @@
+{
+  "name": "policy-studio",
+  "version": "0.1.0",
+  "description": "Skill package for Policy Studio",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "semi-dark-factory"
+  ],
+  "generated_at": "2026-04-27T15:37:46.033Z",
+  "agent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+  "species": "semi-dark-factory",
+  "species_label": "Super Agent",
+  "completeness_pct": 98
+}

@@ -1,0 +1,114 @@
+graph TB
+
+  AGENT["Policy Studio"]
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_Payer_table["Payer table"]
+    pl_Historical_claims_data["Historical claims data"]
+    pl_Client_product_catalog["Client product catalog"]
+    pl_Manual_validation_correction_i["Manual validation/correction/input from the business team"]
+    pl_Web_search["Web search"]
+    pl_Policy_sources_dynamic_payer_s["Policy sources (dynamic, payer-specific)"]
+    pl_Chrome_direct_page_retrieval["Chrome direct page retrieval"]
+    pl_Google_AI_Overview["Google AI Overview"]
+    pl_Uploaded_PDF["Uploaded PDF"]
+    pl_Not_accessible_source_handling["Not accessible source handling"]
+    pl_Research_plan_confirmation_gat["Research plan confirmation gate"]
+    pl_Research_Agent["Research Agent"]
+    pl_Assembler_Validator["Assembler + Validator"]
+    pl_Certification_Agent["Certification Agent"]
+    pl_Release_to_Production_Agent["Release to Production Agent"]
+    pl_Centralized_searchable_reposit["Centralized, searchable repository"]
+    pl_PolicyStore_package["PolicyStore package"]
+    pl_v3_0_PA_first_schema["v3.0 PA-first schema"]
+    pl_Claims_data["Claims data"]
+  end
+
+  AGENT -.-> pl_Payer_table
+  AGENT -.-> pl_Historical_claims_data
+  AGENT -.-> pl_Client_product_catalog
+  AGENT -.-> pl_Manual_validation_correction_i
+  AGENT -.-> pl_Web_search
+  AGENT -.-> pl_Policy_sources_dynamic_payer_s
+  AGENT -.-> pl_Chrome_direct_page_retrieval
+  AGENT -.-> pl_Google_AI_Overview
+  AGENT -.-> pl_Uploaded_PDF
+  AGENT -.-> pl_Not_accessible_source_handling
+  AGENT -.-> pl_Research_plan_confirmation_gat
+  AGENT -.-> pl_Research_Agent
+  AGENT -.-> pl_Assembler_Validator
+  AGENT -.-> pl_Certification_Agent
+  AGENT -.-> pl_Release_to_Production_Agent
+  AGENT -.-> pl_Centralized_searchable_reposit
+  AGENT -.-> pl_PolicyStore_package
+  AGENT -.-> pl_v3_0_PA_first_schema
+  AGENT -.-> pl_Claims_data
+
+  subgraph ext_sources [External Sources]
+    direction TB
+    ext_Web_search["Web search"]
+    ext_Chrome_direct_page["Chrome direct page"]
+    ext_Google_AI_Overview["Google AI Overview"]
+    ext_Uploaded_PDF["Uploaded PDF"]
+    ext_Policy_article_URL_entry["Policy / article URL entry"]
+    ext_Copy_paste_of_policy_content_["Copy-paste of policy content …"]
+    ext_Screenshots_or_images["Screenshots or images"]
+    ext_State_Medicaid_agency["State Medicaid agency"]
+    ext_State_law["State law"]
+    ext_Parent_company_policies["Parent company policies"]
+    ext_UM_vendor_portals_vendor_sy_["UM vendor portals / vendor sy…"]
+    ext_CMS["CMS"]
+    ext_LCD_NCD["LCD/NCD"]
+    ext_CMS_manuals["CMS manuals"]
+    ext_Plan_portal["Plan portal"]
+    ext_Fax["Fax"]
+    ext_Delegated_UM_portal["Delegated UM portal"]
+    ext_Provider_services_contacts["Provider services contacts"]
+  end
+
+  ext_sources -.-> AGENT
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nPolicy Studio is an agent-based system that takes a pa…"]
+    pillar_mission_Intent["Intent\nEnsure every payer-specific prior authorization policy is r…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n21 tools across 10 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: Super Agent species"]
+    pillar_tools_Runtime_Budget["Runtime Budget\ndurable persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n14 events: payer_intelligence.started, payer_intel…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n28 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n5 internal, 18 external endpoints"]
+    pillar_trust_Governance["Governance\nState Medicaid agency / state law, EPSDT, Parent compa…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 6 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n16 failure modes defined, confidence signaling, handof…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n10 golden path, 24 edge, 10 failure injection, 15 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

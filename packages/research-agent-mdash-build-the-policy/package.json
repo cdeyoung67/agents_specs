@@ -1,0 +1,16 @@
+{
+  "name": "research-agent-mdash-build-the-policy",
+  "version": "0.1.0",
+  "description": "Skill package for Research Agent &mdash; \"Build the policy\"",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "discover"
+  ],
+  "generated_at": "2026-04-27T15:37:47.336Z",
+  "agent_id": "586b5bb5-0cf9-4310-b07f-74bf37fabc04",
+  "species": "discover",
+  "species_label": "Discover",
+  "completeness_pct": 97
+}

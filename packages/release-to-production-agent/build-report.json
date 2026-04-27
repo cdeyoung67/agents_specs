@@ -1,0 +1,21 @@
+{
+  "agent_id": "0ca471a2-801e-4d2d-94b9-0184f1ad3c24",
+  "agent_name": "Release to Production Agent",
+  "species": "discover",
+  "generated_at": "2026-04-27T15:37:47.335Z",
+  "completeness_pct": 98,
+  "dimensions_consumed": [
+    "mission",
+    "tools",
+    "trust",
+    "judge",
+    "improve"
+  ],
+  "diagrams": {
+    "pngRendered": false,
+    "pngSkipReason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+  },
+  "file_count": 10,
+  "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+  "depth": 1
+}

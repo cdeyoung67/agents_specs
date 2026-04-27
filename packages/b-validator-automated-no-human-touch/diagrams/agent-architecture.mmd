@@ -1,0 +1,68 @@
+graph TB
+
+  AGENT["b. Validator - [Automated - no human touch]"]
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_Assembler["Assembler"]
+    pl_JSON_parse["JSON parse"]
+    pl_v3_0_canonical_schema["v3.0 canonical schema"]
+    pl_governance_federal["governance.federal"]
+    pl_governance_state_mandates["governance.state_mandates"]
+    pl_medical_necessity_postnatal_we["medical_necessity.postnatal_wes_wgs_criteria.criteria"]
+    pl_prior_authorization_pa_s["prior_authorization.pa_s"]
+    pl_data_quality_research_gaps["data_quality.research_gaps"]
+  end
+
+  AGENT -.-> pl_Assembler
+  AGENT -.-> pl_JSON_parse
+  AGENT -.-> pl_v3_0_canonical_schema
+  AGENT -.-> pl_governance_federal
+  AGENT -.-> pl_governance_state_mandates
+  AGENT -.-> pl_medical_necessity_postnatal_we
+  AGENT -.-> pl_prior_authorization_pa_s
+  AGENT -.-> pl_data_quality_research_gaps
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nThe Validator is an automated quality gate for the “b"]
+    pillar_mission_Intent["Intent\nEnsure every package meets the required JSON, schema, gover…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n6 tools across 3 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: NOT_IN_SOURCE"]
+    pillar_tools_Runtime_Budget["Runtime Budget\nephemeral persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n5 events: validation.started, validation.check_pa…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n10 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n1 internal, 0 external endpoints"]
+    pillar_trust_Governance["Governance\nInternal validation rule: JSON parse, Internal validat…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 1 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n6 failure modes defined, confidence signaling, handoff…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n7 golden path, 6 edge, 7 failure injection, 10 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

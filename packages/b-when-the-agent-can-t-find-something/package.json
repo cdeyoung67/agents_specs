@@ -1,0 +1,16 @@
+{
+  "name": "b-when-the-agent-can-t-find-something",
+  "version": "0.1.0",
+  "description": "Skill package for b. When the Agent Can't Find Something",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "curation"
+  ],
+  "generated_at": "2026-04-27T15:37:47.324Z",
+  "agent_id": "ad65f7bd-05dd-4843-b06d-b18d7bc95c1f",
+  "species": "curation",
+  "species_label": "Curation",
+  "completeness_pct": 98
+}

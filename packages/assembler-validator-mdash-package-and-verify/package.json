@@ -1,0 +1,16 @@
+{
+  "name": "assembler-validator-mdash-package-and-verify",
+  "version": "0.1.0",
+  "description": "Skill package for Assembler + Validator &mdash; \"Package and verify\"",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "semi-dark-factory"
+  ],
+  "generated_at": "2026-04-27T15:37:47.319Z",
+  "agent_id": "c41dfb61-5287-43f3-8bc6-d83698de039a",
+  "species": "semi-dark-factory",
+  "species_label": "Super Agent",
+  "completeness_pct": 98
+}

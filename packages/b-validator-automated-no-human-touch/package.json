@@ -1,0 +1,16 @@
+{
+  "name": "b-validator-automated-no-human-touch",
+  "version": "0.1.0",
+  "description": "Skill package for b. Validator - [Automated - no human touch]",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "curation"
+  ],
+  "generated_at": "2026-04-27T15:37:47.322Z",
+  "agent_id": "ea8d8543-eb61-4c7d-bc24-9ee0ccfdc729",
+  "species": "curation",
+  "species_label": "Curation",
+  "completeness_pct": 98
+}

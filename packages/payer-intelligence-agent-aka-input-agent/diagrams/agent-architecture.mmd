@@ -1,0 +1,91 @@
+graph TB
+
+  AGENT["Payer Intelligence Agent aka Input Agent"]
+
+  subgraph downstream_deps [Downstream Consumers]
+    direction LR
+    dn_Research_Agent["Research Agent"]
+  end
+
+  AGENT -.-> dn_Research_Agent
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_Payer_table["Payer table"]
+    pl_Web_search["Web search"]
+    pl_Historical_claims_data["Historical claims data"]
+    pl_Client_product_catalog["Client product catalog"]
+    pl_Manual_review["Manual review"]
+    pl_Payer_attributes["Payer attributes"]
+    pl_Policy_sources["Policy sources"]
+    pl_Manual_retrieval_list["Manual retrieval list"]
+    pl_User_confirmation["User confirmation"]
+  end
+
+  AGENT -.-> pl_Payer_table
+  AGENT -.-> pl_Web_search
+  AGENT -.-> pl_Historical_claims_data
+  AGENT -.-> pl_Client_product_catalog
+  AGENT -.-> pl_Manual_review
+  AGENT -.-> pl_Payer_attributes
+  AGENT -.-> pl_Policy_sources
+  AGENT -.-> pl_Manual_retrieval_list
+  AGENT -.-> pl_User_confirmation
+
+  subgraph ext_sources [External Sources]
+    direction TB
+    ext_web_search["web search"]
+    ext_policy_sources["policy sources"]
+    ext_policy_sources["policy sources"]
+    ext_policy_sources["policy sources"]
+    ext_user_provided_policy_upload["user-provided policy upload"]
+    ext_user_provided_policy_article_["user-provided policy/article …"]
+    ext_user_provided_policy_content["user-provided policy content"]
+    ext_user_provided_screenshots_or_["user-provided screenshots or …"]
+  end
+
+  ext_sources -.-> AGENT
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nPayer Intelligence Agent aka Input Agent prepares a “s…"]
+    pillar_mission_Intent["Intent\nPrepares a structured, payer-specific research plan for pri…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n11 tools across 7 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: Orchestration species"]
+    pillar_tools_Runtime_Budget["Runtime Budget\nsession persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n11 events: payer_name_input.received, payer_name.v…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n22 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n5 internal, 8 external endpoints"]
+    pillar_trust_Governance["Governance\nState Medicaid agency / state law (e.g., WIC), EPSDT, …"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 1 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n6 failure modes defined, confidence signaling, handoff…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n12 golden path, 16 edge, 7 failure injection, 10 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

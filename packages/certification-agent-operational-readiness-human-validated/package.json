@@ -1,0 +1,16 @@
+{
+  "name": "certification-agent-operational-readiness-human-validated",
+  "version": "0.1.0",
+  "description": "Skill package for Certification Agent - Operational Readiness. Human Validated",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "semi-dark-factory"
+  ],
+  "generated_at": "2026-04-27T15:37:47.325Z",
+  "agent_id": "63e30e31-5018-458b-a2f5-3f31b7d7903b",
+  "species": "semi-dark-factory",
+  "species_label": "Super Agent",
+  "completeness_pct": 98
+}

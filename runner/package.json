@@ -1,0 +1,18 @@
+{
+  "name": "skill-package-runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic runner shipped inside an orchestrator + sub-agents skill-package bundle. Validates agent outputs against schemas and renders the human-readable quality report.",
+  "scripts": {
+    "validate": "node validate.mjs",
+    "report": "node quality-report-writer.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

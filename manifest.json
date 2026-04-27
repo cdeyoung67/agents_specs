@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-04-27T15:37:47.339Z",
+  "orchestrator_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+  "orchestrator_name": "Policy Studio",
+  "agent_count": 11,
+  "render_png": true,
+  "packages": [
+    {
+      "agent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "name": "Policy Studio",
+      "species": "semi-dark-factory",
+      "slug": "policy-studio",
+      "parent_id": null,
+      "depth": 0,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "bd460ea2-a95e-4ce0-af86-790b978c2f38",
+      "name": "a. Assembler",
+      "species": "semi-dark-factory",
+      "slug": "a-assembler",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "c41dfb61-5287-43f3-8bc6-d83698de039a",
+      "name": "Assembler + Validator &mdash; \"Package and verify\"",
+      "species": "semi-dark-factory",
+      "slug": "assembler-validator-mdash-package-and-verify",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "ea8d8543-eb61-4c7d-bc24-9ee0ccfdc729",
+      "name": "b. Validator - [Automated - no human touch]",
+      "species": "curation",
+      "slug": "b-validator-automated-no-human-touch",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "ad65f7bd-05dd-4843-b06d-b18d7bc95c1f",
+      "name": "b. When the Agent Can't Find Something",
+      "species": "curation",
+      "slug": "b-when-the-agent-can-t-find-something",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "63e30e31-5018-458b-a2f5-3f31b7d7903b",
+      "name": "Certification Agent - Operational Readiness. Human Validated",
+      "species": "semi-dark-factory",
+      "slug": "certification-agent-operational-readiness-human-validated",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "c6e9d908-72bd-4670-abee-59959c211301",
+      "name": "Payer Intelligence Agent aka Input Agent",
+      "species": "orchestration",
+      "slug": "payer-intelligence-agent-aka-input-agent",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "7dbd115f-3ab1-4844-b4a6-39d05bd7a01c",
+      "name": "Policy Update Agent",
+      "species": "discover",
+      "slug": "policy-update-agent",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "0ca471a2-801e-4d2d-94b9-0184f1ad3c24",
+      "name": "Release to Production Agent",
+      "species": "discover",
+      "slug": "release-to-production-agent",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "586b5bb5-0cf9-4310-b07f-74bf37fabc04",
+      "name": "Research Agent &mdash; \"Build the policy\"",
+      "species": "discover",
+      "slug": "research-agent-mdash-build-the-policy",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    },
+    {
+      "agent_id": "964f8881-86ee-4065-a78a-8e456a55ec13",
+      "name": "Setup Agent",
+      "species": "curation",
+      "slug": "setup-agent",
+      "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+      "depth": 1,
+      "file_count": 10,
+      "png_rendered": false,
+      "png_skip_reason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+    }
+  ]
+}

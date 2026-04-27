@@ -1,0 +1,107 @@
+graph TB
+
+  AGENT["Research Agent &mdash; Build the policy"]
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_Research_Agent_Build_the_polic["Research Agent — Build the policy"]
+    pl_Payer_Intelligence_Agent["Payer Intelligence Agent"]
+    pl_State_Medicaid_agency_rules["State Medicaid agency rules"]
+    pl_State_specific_genomic_testing["State-specific genomic testing mandates"]
+    pl_EPSDT_applicability["EPSDT applicability"]
+    pl_Plan_level_policies["Plan-level policies"]
+    pl_Corporate_policies["Corporate policies"]
+    pl_Professional_guidelines_refere["Professional guidelines referenced by the plan"]
+    pl_UM_vendor_guideline_document["UM vendor guideline document"]
+    pl_Claims_data["Claims data"]
+    pl_Portal["Portal"]
+    pl_Phone["Phone"]
+    pl_Fax["Fax"]
+    pl_Forms["Forms"]
+    pl_IPA_MCO_two_tier_PA_workflow["IPA + MCO two-tier PA workflow"]
+    pl_PA_waiver_conditions["PA waiver conditions"]
+    pl_Turnaround_times["Turnaround times"]
+    pl_Peer_to_peer_review_process["Peer-to-peer review process"]
+    pl_Appeal_levels_and_timelines["Appeal levels and timelines"]
+    pl_CPT_codes["CPT codes"]
+    pl_Coverage_pathways["Coverage pathways"]
+    pl_Claims_billing_extras["Claims billing extras"]
+    pl_Fee_schedules["Fee schedules"]
+    pl_Data_quality_assessment["Data quality assessment"]
+  end
+
+  AGENT -.-> pl_Research_Agent_Build_the_polic
+  AGENT -.-> pl_Payer_Intelligence_Agent
+  AGENT -.-> pl_State_Medicaid_agency_rules
+  AGENT -.-> pl_State_specific_genomic_testing
+  AGENT -.-> pl_EPSDT_applicability
+  AGENT -.-> pl_Plan_level_policies
+  AGENT -.-> pl_Corporate_policies
+  AGENT -.-> pl_Professional_guidelines_refere
+  AGENT -.-> pl_UM_vendor_guideline_document
+  AGENT -.-> pl_Claims_data
+  AGENT -.-> pl_Portal
+  AGENT -.-> pl_Phone
+  AGENT -.-> pl_Fax
+  AGENT -.-> pl_Forms
+  AGENT -.-> pl_IPA_MCO_two_tier_PA_workflow
+  AGENT -.-> pl_PA_waiver_conditions
+  AGENT -.-> pl_Turnaround_times
+  AGENT -.-> pl_Peer_to_peer_review_process
+  AGENT -.-> pl_Appeal_levels_and_timelines
+  AGENT -.-> pl_CPT_codes
+  AGENT -.-> pl_Coverage_pathways
+  AGENT -.-> pl_Claims_billing_extras
+  AGENT -.-> pl_Fee_schedules
+  AGENT -.-> pl_Data_quality_assessment
+
+  subgraph ext_sources [External Sources]
+    direction TB
+    ext_NOT_IN_SOURCE["NOT_IN_SOURCE"]
+  end
+
+  ext_sources -.-> AGENT
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nThe Research Agent executes an 8-step protocol to buil…"]
+    pillar_mission_Intent["Intent\nTo build a payer-specific research record for genomic testi…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n6 tools across 3 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: Research Agent"]
+    pillar_tools_Runtime_Budget["Runtime Budget\nsession persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n7 events: research.started, step.started, step.co…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n9 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n0 internal, 1 external endpoints"]
+    pillar_trust_Governance["Governance\nState-specific genomic testing mandates (rWGS laws, co…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 4 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n13 failure modes defined, confidence signaling, handof…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n8 golden path, 10 edge, 1 failure injection, 12 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

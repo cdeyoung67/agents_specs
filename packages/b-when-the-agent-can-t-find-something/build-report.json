@@ -1,0 +1,21 @@
+{
+  "agent_id": "ad65f7bd-05dd-4843-b06d-b18d7bc95c1f",
+  "agent_name": "b. When the Agent Can't Find Something",
+  "species": "curation",
+  "generated_at": "2026-04-27T15:37:47.324Z",
+  "completeness_pct": 98,
+  "dimensions_consumed": [
+    "mission",
+    "tools",
+    "trust",
+    "judge",
+    "improve"
+  ],
+  "diagrams": {
+    "pngRendered": false,
+    "pngSkipReason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+  },
+  "file_count": 10,
+  "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+  "depth": 1
+}

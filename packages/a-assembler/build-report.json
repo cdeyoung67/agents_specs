@@ -1,0 +1,21 @@
+{
+  "agent_id": "bd460ea2-a95e-4ce0-af86-790b978c2f38",
+  "agent_name": "a. Assembler",
+  "species": "semi-dark-factory",
+  "generated_at": "2026-04-27T15:37:47.316Z",
+  "completeness_pct": 98,
+  "dimensions_consumed": [
+    "mission",
+    "tools",
+    "trust",
+    "judge",
+    "improve"
+  ],
+  "diagrams": {
+    "pngRendered": false,
+    "pngSkipReason": "mmdc not found on PATH; install @mermaid-js/mermaid-cli to enable PNG rendering"
+  },
+  "file_count": 10,
+  "parent_id": "5cbc6a5e-a103-4659-9466-a46056293519",
+  "depth": 1
+}

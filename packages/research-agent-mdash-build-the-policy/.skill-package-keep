@@ -1,0 +1,12 @@
+# Files in this list are NOT overwritten by the regen pipeline.
+# Hand-tuned content the exporter cannot derive from the agent definition.
+docs/agent_graph.md
+docs/implementation_plan.md
+templates/node_template.py
+templates/tool_template.py
+reference/sample_input.json
+reference/sample_output.json
+diagrams/agent-architecture.mmd
+diagrams/platform-context.png
+diagrams/agent-definition-template.png
+tests/replay/

@@ -1,0 +1,79 @@
+graph TB
+
+  AGENT["Release to Production Agent"]
+
+  subgraph downstream_deps [Downstream Consumers]
+    direction LR
+    dn_users["users"]
+    dn_PA_teams["PA teams"]
+    dn_PA_Submission["PA Submission"]
+    dn_analytics["analytics"]
+    dn_PA_denial_management["PA denial management"]
+    dn_PA_Appeal["PA Appeal"]
+  end
+
+  AGENT -.-> dn_users
+  AGENT -.-> dn_PA_teams
+  AGENT -.-> dn_PA_Submission
+  AGENT -.-> dn_analytics
+  AGENT -.-> dn_PA_denial_management
+  AGENT -.-> dn_PA_Appeal
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_Policy_Studio_Assembler["Policy Studio / Assembler"]
+    pl_certification_agent["certification agent"]
+    pl_Policy_Index_Table["Policy Index Table"]
+    pl_policy_artifacts_JSON_markdown["policy artifacts (JSON, markdown, HTML, and source summaries)"]
+    pl_policy_metadata_payer_name_arc["policy metadata (payer name, archetype, state, CPT/PLA codes, policy ID, title, version, last updated date, build_status)"]
+  end
+
+  AGENT -.-> pl_Policy_Studio_Assembler
+  AGENT -.-> pl_certification_agent
+  AGENT -.-> pl_Policy_Index_Table
+  AGENT -.-> pl_policy_artifacts_JSON_markdown
+  AGENT -.-> pl_policy_metadata_payer_name_arc
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nThe Release to Production Agent maintains a centralise…"]
+    pillar_mission_Intent["Intent\nEnable users and downstream systems to quickly discover, ac…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n5 tools across 5 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: Synthesis Pool, Search Pool, External Access Pool"]
+    pillar_tools_Runtime_Budget["Runtime Budget\ndurable persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n3 events: research.started, search.completed, res…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n10 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n3 internal, 0 external endpoints"]
+    pillar_trust_Governance["Governance\nInternal policy: Policy Studio / certification / relea…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 3 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n9 failure modes defined, confidence signaling, handoff…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n7 golden path, 8 edge, 2 failure injection, 8 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

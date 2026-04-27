@@ -1,0 +1,16 @@
+{
+  "name": "payer-intelligence-agent-aka-input-agent",
+  "version": "0.1.0",
+  "description": "Skill package for Payer Intelligence Agent aka Input Agent",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "orchestration"
+  ],
+  "generated_at": "2026-04-27T15:37:47.327Z",
+  "agent_id": "c6e9d908-72bd-4670-abee-59959c211301",
+  "species": "orchestration",
+  "species_label": "Orchestration",
+  "completeness_pct": 97
+}

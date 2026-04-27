@@ -1,0 +1,54 @@
+graph TB
+
+  AGENT["b. When the Agent Can't Find Something"]
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_critical_source_e_g_UM_vendor_["critical source (e.g., UM vendor guideline PDF)"]
+  end
+
+  AGENT -.-> pl_critical_source_e_g_UM_vendor_
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nThis agent handles cases where a critical source is “b…"]
+    pillar_mission_Intent["Intent\nEnsure critical source gaps are surfaced as high-impact res…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n4 tools across 4 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: Curation species"]
+    pillar_tools_Runtime_Budget["Runtime Budget\nephemeral persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n4 events: data_confidence.not_found, research_gap…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n4 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n3 internal, 0 external endpoints"]
+    pillar_trust_Governance["Governance\nInternal policy: When the Agent Can't Find Something +…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n3 quality dimensions, 4 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n1 failure modes defined, confidence signaling, handoff…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n2 golden path, 5 edge, 1 failure injection, 5 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

@@ -1,0 +1,16 @@
+{
+  "name": "policy-update-agent",
+  "version": "0.1.0",
+  "description": "Skill package for Policy Update Agent",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "discover"
+  ],
+  "generated_at": "2026-04-27T15:37:47.329Z",
+  "agent_id": "7dbd115f-3ab1-4844-b4a6-39d05bd7a01c",
+  "species": "discover",
+  "species_label": "Discover",
+  "completeness_pct": 97
+}

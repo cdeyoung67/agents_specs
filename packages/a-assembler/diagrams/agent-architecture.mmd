@@ -1,0 +1,77 @@
+graph TB
+
+  AGENT["a. Assembler"]
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_Research_Agent["Research Agent"]
+    pl_human_review_checkpoint["human review checkpoint"]
+    pl_v3_0_schema_template["v3.0 schema template"]
+    pl__payer_coverage_policy_md["payer_coverage_policy.md"]
+    pl_policy_source_summaries_md["policy_source_summaries.md"]
+    pl_standard_CSS_template["standard CSS template"]
+    pl_styled_HTML["styled HTML"]
+    pl_coverage_rules_json["coverage_rules.json"]
+    pl_PolicyStore_package["PolicyStore package"]
+  end
+
+  AGENT -.-> pl_Research_Agent
+  AGENT -.-> pl_human_review_checkpoint
+  AGENT -.-> pl_v3_0_schema_template
+  AGENT -.-> pl__payer_coverage_policy_md
+  AGENT -.-> pl_policy_source_summaries_md
+  AGENT -.-> pl_standard_CSS_template
+  AGENT -.-> pl_styled_HTML
+  AGENT -.-> pl_coverage_rules_json
+  AGENT -.-> pl_PolicyStore_package
+
+  subgraph ext_sources [External Sources]
+    direction TB
+    ext_NOT_IN_SOURCE["NOT_IN_SOURCE"]
+  end
+
+  ext_sources -.-> AGENT
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nThe Assembler produces the full PolicyStore package af…"]
+    pillar_mission_Intent["Intent\nProduce the full PolicyStore package after Research Agent c…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n2 tools across 1 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: NOT_IN_SOURCE"]
+    pillar_tools_Runtime_Budget["Runtime Budget\nsession persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n6 events: assembler.started, coverage_rules.json.…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n4 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n0 internal, 1 external endpoints"]
+    pillar_trust_Governance["Governance\nHuman review checkpoint, v3.0 schema template, payer_c…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 5 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n5 failure modes defined, confidence signaling, handoff…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n5 golden path, 1 edge, 2 failure injection, 10 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

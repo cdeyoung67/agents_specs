@@ -1,0 +1,74 @@
+graph TB
+
+  AGENT["Setup Agent"]
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_historical_claims_data["historical claims data"]
+    pl_client_product_catalog["client product catalog"]
+    pl_business_team_manual_validatio["business team manual validation/correction/input"]
+    pl_persistent_payer_table["persistent payer table"]
+    pl_normalisation_and_deduplicatio["normalisation and deduplication logic"]
+    pl_Policy_Studio["Policy Studio"]
+  end
+
+  AGENT -.-> pl_historical_claims_data
+  AGENT -.-> pl_client_product_catalog
+  AGENT -.-> pl_business_team_manual_validatio
+  AGENT -.-> pl_persistent_payer_table
+  AGENT -.-> pl_normalisation_and_deduplicatio
+  AGENT -.-> pl_Policy_Studio
+
+  subgraph ext_sources [External Sources]
+    direction TB
+    ext_Historical_claims_data["Historical claims data"]
+    ext_Client_product_catalog["Client product catalog"]
+    ext_Business_team["Business team"]
+    ext_Persistent_payer_table_within_["Persistent payer table within…"]
+  end
+
+  ext_sources -.-> AGENT
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nThe Setup Agent is a one-time initialisation component…"]
+    pillar_mission_Intent["Intent\nEstablish the foundational payer context within Policy Stud…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n4 tools across 3 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: NOT_IN_SOURCE"]
+    pillar_tools_Runtime_Budget["Runtime Budget\ndurable persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n3 events: curation.started, validation.completed,…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n13 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n0 internal, 4 external endpoints"]
+    pillar_trust_Governance["Governance\nInternal onboarding data handling policy, Data accurac…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 2 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n10 failure modes defined, confidence signaling, handof…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n6 golden path, 10 edge, 1 failure injection, 8 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

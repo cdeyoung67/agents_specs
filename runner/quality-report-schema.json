@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://enso/skill-package-runner/quality-report.schema.json",
+  "title": "QualityReport",
+  "description": "Structured shape Phase 1 of the one-shot bundle writes into quality-report.json. The deterministic writer in runner/quality-report-writer.mjs renders this into quality-report.md.",
+  "type": "object",
+  "required": ["bundle_name", "generated_at", "agents"],
+  "additionalProperties": true,
+  "properties": {
+    "bundle_name": { "type": "string" },
+    "orchestrator_slug": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "run_summary": { "type": "string" },
+    "agents": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/agentEntry" }
+    }
+  },
+  "definitions": {
+    "agentEntry": {
+      "type": "object",
+      "required": ["slug", "schema_valid"],
+      "additionalProperties": true,
+      "properties": {
+        "slug": { "type": "string" },
+        "name": { "type": "string" },
+        "schema_valid": { "type": "boolean" },
+        "schema_errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "path": { "type": "string" },
+              "keyword": { "type": "string" },
+              "message": { "type": "string" },
+              "params": { "type": "object", "additionalProperties": true }
+            }
+          }
+        },
+        "required_input_fields_consumed": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["consumed", "missing", "n/a"]
+          }
+        },
+        "sections_populated": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["populated", "empty", "placeholder"]
+          }
+        },
+        "data_confidence_honest": { "type": "boolean" },
+        "gold_standard_diff": {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": true,
+          "properties": {
+            "status": {
+              "type": "string",
+              "examples": ["compared", "bootstrapping \u2014 first run", "n/a"]
+            },
+            "summary": { "type": "string" },
+            "missing_keys": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "extra_keys": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

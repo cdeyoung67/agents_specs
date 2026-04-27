@@ -1,0 +1,16 @@
+{
+  "name": "setup-agent",
+  "version": "0.1.0",
+  "description": "Skill package for Setup Agent",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "curation"
+  ],
+  "generated_at": "2026-04-27T15:37:47.337Z",
+  "agent_id": "964f8881-86ee-4065-a78a-8e456a55ec13",
+  "species": "curation",
+  "species_label": "Curation",
+  "completeness_pct": 97
+}

@@ -1,0 +1,16 @@
+{
+  "name": "a-assembler",
+  "version": "0.1.0",
+  "description": "Skill package for a. Assembler",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "semi-dark-factory"
+  ],
+  "generated_at": "2026-04-27T15:37:47.316Z",
+  "agent_id": "bd460ea2-a95e-4ce0-af86-790b978c2f38",
+  "species": "semi-dark-factory",
+  "species_label": "Super Agent",
+  "completeness_pct": 98
+}

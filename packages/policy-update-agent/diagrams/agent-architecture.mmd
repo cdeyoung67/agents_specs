@@ -1,0 +1,83 @@
+graph TB
+
+  AGENT["Policy Update Agent"]
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_Federal_state_and_payer_policy["Federal, state, and payer policy sources/articles"]
+    pl_PolicyStore["PolicyStore"]
+    pl_Policy_Manager["Policy Manager"]
+    pl_Payer_Intelligence_Agent["Payer Intelligence Agent"]
+    pl_Research_Agent["Research Agent"]
+    pl_Assembler_Validator_Agents["Assembler+Validator Agents"]
+    pl_Human_review_check_point_agent["Human review check point agents"]
+    pl_schema_v3_0_json["schema_v3.0.json"]
+    pl_Document_upload_PDF_Word_scann["Document upload (PDF, Word, scanned files)"]
+    pl_Policy_article_URL_entry["Policy / article URL entry"]
+    pl_Copy_paste_of_policy_content_o["Copy-paste of policy content or excerpts"]
+    pl_Upload_of_screenshots_or_image["Upload of screenshots or images"]
+  end
+
+  AGENT -.-> pl_Federal_state_and_payer_policy
+  AGENT -.-> pl_PolicyStore
+  AGENT -.-> pl_Policy_Manager
+  AGENT -.-> pl_Payer_Intelligence_Agent
+  AGENT -.-> pl_Research_Agent
+  AGENT -.-> pl_Assembler_Validator_Agents
+  AGENT -.-> pl_Human_review_check_point_agent
+  AGENT -.-> pl_schema_v3_0_json
+  AGENT -.-> pl_Document_upload_PDF_Word_scann
+  AGENT -.-> pl_Policy_article_URL_entry
+  AGENT -.-> pl_Copy_paste_of_policy_content_o
+  AGENT -.-> pl_Upload_of_screenshots_or_image
+
+  subgraph ext_sources [External Sources]
+    direction TB
+    ext_Policy_sources_articles["Policy sources/articles"]
+  end
+
+  ext_sources -.-> AGENT
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nThe Policy Update Agent runs in the background to cont…"]
+    pillar_mission_Intent["Intent\nEnsure payer policies stay current, traceable, and aligned …"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n8 tools across 7 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: Policy Studio tool assemblies for policy monitori…"]
+    pillar_tools_Runtime_Budget["Runtime Budget\ndurable persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n11 events: policy_update.detected, policy_update.i…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n17 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n6 internal, 1 external endpoints"]
+    pillar_trust_Governance["Governance\nData Quality, Versioning, Change log / audit trail + 1…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 3 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n8 failure modes defined, confidence signaling, handoff…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n12 golden path, 14 edge, 2 failure injection, 12 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

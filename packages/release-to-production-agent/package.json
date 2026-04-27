@@ -1,0 +1,16 @@
+{
+  "name": "release-to-production-agent",
+  "version": "0.1.0",
+  "description": "Skill package for Release to Production Agent",
+  "private": true,
+  "keywords": [
+    "enso",
+    "skill-package",
+    "discover"
+  ],
+  "generated_at": "2026-04-27T15:37:47.335Z",
+  "agent_id": "0ca471a2-801e-4d2d-94b9-0184f1ad3c24",
+  "species": "discover",
+  "species_label": "Discover",
+  "completeness_pct": 98
+}

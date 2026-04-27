@@ -1,0 +1,94 @@
+graph TB
+
+  AGENT["Certification Agent - Operational Readiness. Human Validated"]
+
+  subgraph platform_svcs [Platform Services]
+    direction TB
+    pl_Assembler_Validator["Assembler + Validator"]
+    pl_Payer_Intelligence_Agent["Payer Intelligence Agent"]
+    pl_Research_Agent["Research Agent"]
+    pl_Production_Agent["Production Agent"]
+    pl_Human_Review["Human Review"]
+    pl_Policy_Studio_policy_package["Policy Studio policy package"]
+    pl_Federal_state_payer_sources["Federal/state/payer sources"]
+    pl_Governance_medical_necessity_P["Governance, medical necessity, PA workflow, CPT mapping, traceability"]
+    pl_Confidence_and_risk_signals["Confidence and risk signals"]
+    pl_EPSDT_legal_basis["EPSDT/legal basis"]
+    pl_Pathways["Pathways"]
+    pl_UM_alignment["UM alignment"]
+    pl_Submission_details["Submission details"]
+    pl_TAT["TAT"]
+    pl_Documentation_checklist["Documentation checklist"]
+    pl_Network_OON_rules_PLA_["Network/OON rules (PLA)"]
+    pl_Appeal_paths["Appeal paths"]
+    pl_Denial_handling["Denial handling"]
+    pl_Coverage["Coverage"]
+    pl_Billing["Billing"]
+    pl_Traceability_log["Traceability log"]
+  end
+
+  AGENT -.-> pl_Assembler_Validator
+  AGENT -.-> pl_Payer_Intelligence_Agent
+  AGENT -.-> pl_Research_Agent
+  AGENT -.-> pl_Production_Agent
+  AGENT -.-> pl_Human_Review
+  AGENT -.-> pl_Policy_Studio_policy_package
+  AGENT -.-> pl_Federal_state_payer_sources
+  AGENT -.-> pl_Governance_medical_necessity_P
+  AGENT -.-> pl_Confidence_and_risk_signals
+  AGENT -.-> pl_EPSDT_legal_basis
+  AGENT -.-> pl_Pathways
+  AGENT -.-> pl_UM_alignment
+  AGENT -.-> pl_Submission_details
+  AGENT -.-> pl_TAT
+  AGENT -.-> pl_Documentation_checklist
+  AGENT -.-> pl_Network_OON_rules_PLA_
+  AGENT -.-> pl_Appeal_paths
+  AGENT -.-> pl_Denial_handling
+  AGENT -.-> pl_Coverage
+  AGENT -.-> pl_Billing
+  AGENT -.-> pl_Traceability_log
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nThe Certification Agent is the final business quality …"]
+    pillar_mission_Intent["Intent\nEnsure each policy is complete, reliable, and ready for pri…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n6 tools across 2 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: Certification Agent - Operational Readiness. Huma…"]
+    pillar_tools_Runtime_Budget["Runtime Budget\nsession persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n7 events: certification.started, certification.ch…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n16 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n4 internal, 0 external endpoints"]
+    pillar_trust_Governance["Governance\nGovernance, Medical necessity, Prior authorization (PA…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 3 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n10 failure modes defined, confidence signaling, handof…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n8 golden path, 15 edge, 8 failure injection, 10 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode

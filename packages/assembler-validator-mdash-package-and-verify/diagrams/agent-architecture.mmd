@@ -1,0 +1,86 @@
+graph TB
+
+  AGENT["Assembler + Validator &mdash; Package and verify"]
+
+  subgraph upstream_deps [Upstream Dependencies]
+    direction LR
+    up_Research_Agent["Research Agent"]
+    up_Human_review_checkpoint["Human review checkpoint"]
+    up_v3_0_schema_template["v3.0 schema template"]
+    up_standard_CSS_template["standard CSS template"]
+    up_coverage_rules_json["coverage_rules.json"]
+  end
+
+  up_Research_Agent -.-> AGENT
+  up_Human_review_checkpoint -.-> AGENT
+  up_v3_0_schema_template -.-> AGENT
+  up_standard_CSS_template -.-> AGENT
+  up_coverage_rules_json -.-> AGENT
+
+  subgraph downstream_deps [Downstream Consumers]
+    direction LR
+    dn_coverage_rules_json["coverage_rules.json"]
+    dn__payer_coverage_policy_md["payer_coverage_policy.md"]
+    dn_policy_source_summaries_md["policy_source_summaries.md"]
+    dn_styled_HTML_files["styled HTML files"]
+    dn_Validator["Validator"]
+    dn_Assembler["Assembler"]
+  end
+
+  AGENT -.-> dn_coverage_rules_json
+  AGENT -.-> dn__payer_coverage_policy_md
+  AGENT -.-> dn_policy_source_summaries_md
+  AGENT -.-> dn_styled_HTML_files
+  AGENT -.-> dn_Validator
+  AGENT -.-> dn_Assembler
+
+  subgraph ext_sources [External Sources]
+    direction TB
+    ext_NOT_IN_SOURCE["NOT_IN_SOURCE"]
+  end
+
+  ext_sources -.-> AGENT
+
+  subgraph pillar_mission ["Mission"]
+    direction TB
+    pillar_mission_Identity["Identity\nAfter the Research Agent completes its work and the hu…"]
+    pillar_mission_Intent["Intent\nProduce a complete PolicyStore package and block delivery u…"]
+  end
+
+  subgraph pillar_tools ["Tools"]
+    direction TB
+    pillar_tools_Tool_Registry["Tool Registry\n10 tools across 3 categories"]
+    pillar_tools_Tool_Assemblies["Tool Assemblies\nPools: Assembler + Validator — Package and verify"]
+    pillar_tools_Runtime_Budget["Runtime Budget\nsession persistence, token-budgeted, context-managed"]
+    pillar_tools_Streaming_Events["Streaming & Events\n6 events: assembler.started, assembler.artifact_g…"]
+  end
+
+  subgraph pillar_trust ["Trust"]
+    direction TB
+    pillar_trust_Permissions["Permissions\n12 allowed actions, explicit prohibitions"]
+    pillar_trust_Connections["Connections\n0 internal, 1 external endpoints"]
+    pillar_trust_Governance["Governance\nHuman review checkpoint, v3.0 canonical schema templat…"]
+    pillar_trust_Contract_Boundaries["Contract Boundaries\nvalidated input, schema-enforced output, rejection rules"]
+  end
+
+  subgraph pillar_judge ["Judge"]
+    direction TB
+    pillar_judge_Evaluation["Evaluation\n5 quality dimensions, 7 tracked metrics"]
+    pillar_judge_Output_Quality["Output Quality\n8 failure modes defined, confidence signaling, handoff…"]
+  end
+
+  subgraph pillar_improve ["Improve"]
+    direction TB
+    pillar_improve_Adaptation["Adaptation\nstructured observations, feedback-driven change loop, …"]
+    pillar_improve_Recovery["Recovery\nretry + fallback chains, graceful degradation tiers, o…"]
+    pillar_improve_Test_Cases["Test Cases\n3 golden path, 8 edge, 7 failure injection, 10 adversarial"]
+  end
+
+  AGENT --- pillar_mission
+  AGENT --- pillar_tools
+  AGENT --- pillar_trust
+  AGENT --- pillar_judge
+  AGENT --- pillar_improve
+
+  classDef agentNode font-weight:bold,font-size:16px
+  class AGENT agentNode
